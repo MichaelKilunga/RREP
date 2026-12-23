@@ -212,8 +212,13 @@ class RequestsPanelTest extends TestCase
             ->assertOk()
             ->assertSee('Asha Mwinyi')
             ->assertSee($ending)
-            ->assertSee('req-message-full', false)
+            ->assertSee('full-message-text', false)
             ->assertSee(__('ops.request_read_full'))
             ->assertSee('id="handleMessage"', false);
+
+        $this->actingAs($this->admin())->get(route('dashboard'))
+            ->assertOk()
+            ->assertSee($ending)
+            ->assertSee('full-message-toggle', false);
     }
 }

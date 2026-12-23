@@ -462,6 +462,22 @@ function bulkSelection() {
  * share `data-max-total-bytes`. Feedback goes to the element named in
  * `data-image-status`; `data-preview-target` shows the first image.
  */
+// "Read full message" links (x-full-message): open and close the whole text in place.
+function fullMessages() {
+    document.addEventListener('click', (event) => {
+        const button = event.target.closest('.full-message-toggle');
+        if (!button) {
+            return;
+        }
+        const box = button.closest('.full-message');
+        const open = button.getAttribute('aria-expanded') !== 'true';
+        box.querySelector('.full-message-short')?.classList.toggle('d-none', open);
+        box.querySelector('.full-message-text')?.classList.toggle('d-none', !open);
+        button.setAttribute('aria-expanded', open ? 'true' : 'false');
+        button.textContent = open ? button.dataset.labelLess : button.dataset.labelMore;
+    });
+}
+
 function imageUploads(root = document) {
     const allowedTypes = ['image/jpeg', 'image/png', 'image/webp', 'image/gif'];
     const allowedExtensions = /\.(jpe?g|png|webp|gif)$/i;
@@ -606,4 +622,5 @@ document.addEventListener('DOMContentLoaded', () => {
     autoSlideshows();
     progressiveWebApp();
     staffPush();
+    fullMessages();
 });

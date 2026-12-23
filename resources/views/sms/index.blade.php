@@ -183,7 +183,7 @@
                                     @endif
                                 </td>
                                 <td>
-                                    <div class="text-truncate" style="max-width: 420px;" title="{{ $log->body }}">{{ $log->body }}</div>
+                                    <x-full-message :text="$log->body" :limit="90" style="max-width: 420px;" />
                                     @if($log->error_message)
                                         <small class="{{ $log->status === 'Sent' ? 'text-muted' : 'text-danger' }} d-block text-truncate" style="max-width: 420px;" title="{{ $log->error_message }}"><i class="bi bi-info-circle me-1"></i>{{ $log->error_message }}</small>
                                     @endif

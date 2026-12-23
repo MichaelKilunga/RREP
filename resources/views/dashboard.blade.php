@@ -124,7 +124,7 @@
                             </td>
                             <td>
                                 <div class="fw-semibold small">{{ $req->property?->title ?? $req->project?->title ?? __('ops.general_request') }}</div>
-                                <div class="text-muted small text-truncate" style="max-width: 320px;">{{ Str::limit($req->message, 90) }}</div>
+                                <x-full-message :text="$req->message" :limit="90" class="text-muted small" style="max-width: 320px;" />
                             </td>
                             <td class="text-nowrap small text-muted">{{ $req->created_at->diffForHumans() }}</td>
                             <td class="stack-actions"><span class="badge bg-light text-dark border">{{ __('ops.request_status_'.strtolower($req->status)) }}</span></td>

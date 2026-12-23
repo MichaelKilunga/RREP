@@ -102,17 +102,7 @@
                         </td>
                         <td>
                             <div class="fw-semibold small">{{ $req->property?->title ?? $req->project?->title ?? $req->service?->title ?? __('ops.general_request') }}</div>
-                            @php($isLongMessage = mb_strlen((string) $req->message) > 160)
-                            <div class="text-muted small req-message" style="max-width: 420px; overflow-wrap: anywhere;">
-                                @if($isLongMessage)
-                                    <span class="req-message-short">{{ Str::limit($req->message, 160) }}</span>
-                                    <span class="req-message-full d-none" style="white-space: pre-line;">{{ $req->message }}</span>
-                                    <button type="button" class="btn btn-link btn-sm p-0 align-baseline fw-semibold req-message-toggle" aria-expanded="false"
-                                        data-label-more="{{ __('ops.request_read_full') }}" data-label-less="{{ __('ops.request_show_less') }}">{{ __('ops.request_read_full') }}</button>
-                                @else
-                                    <span style="white-space: pre-line;">{{ $req->message }}</span>
-                                @endif
-                            </div>
+                            <x-full-message :text="$req->message" class="text-muted small" style="max-width: 420px;" />
                             @if($req->preferred_date)
                                 <div class="small text-info"><i class="bi bi-calendar-event me-1"></i>{{ $req->preferred_date->format('d M Y') }} {{ $req->preferred_time }}</div>
                             @endif
@@ -261,17 +251,6 @@ document.addEventListener('DOMContentLoaded', function () {
             document.getElementById('handleMessageBlock').classList.toggle('d-none', !btn.dataset.message);
             document.getElementById('handleRequestName').textContent = btn.dataset.name;
             bootstrap.Modal.getOrCreateInstance(document.getElementById('handleRequestModal')).show();
-        });
-    });
-
-    document.querySelectorAll('.req-message-toggle').forEach(function (btn) {
-        btn.addEventListener('click', function () {
-            const box = btn.closest('.req-message');
-            const open = btn.getAttribute('aria-expanded') !== 'true';
-            box.querySelector('.req-message-short').classList.toggle('d-none', open);
-            box.querySelector('.req-message-full').classList.toggle('d-none', !open);
-            btn.setAttribute('aria-expanded', open ? 'true' : 'false');
-            btn.textContent = open ? btn.dataset.labelLess : btn.dataset.labelMore;
         });
     });
 
