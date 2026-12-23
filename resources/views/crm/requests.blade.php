@@ -102,7 +102,17 @@
                         </td>
                         <td>
                             <div class="fw-semibold small">{{ $req->property?->title ?? $req->project?->title ?? $req->service?->title ?? __('ops.general_request') }}</div>
-                            <div class="text-muted small" style="max-width: 420px;">{{ Str::limit($req->message, 160) }}</div>
+                            @php($isLongMessage = mb_strlen((string) $req->message) > 160)
+                            <div class="text-muted small req-message" style="max-width: 420px; overflow-wrap: anywhere;">
+                                @if($isLongMessage)
+                                    <span class="req-message-short">{{ Str::limit($req->message, 160) }}</span>
+                                    <span class="req-message-full d-none" style="white-space: pre-line;">{{ $req->message }}</span>
+                                    <button type="button" class="btn btn-link btn-sm p-0 align-baseline fw-semibold req-message-toggle" aria-expanded="false"
+                                        data-label-more="{{ __('ops.request_read_full') }}" data-label-less="{{ __('ops.request_show_less') }}">{{ __('ops.request_read_full') }}</button>
+                                @else
+                                    <span style="white-space: pre-line;">{{ $req->message }}</span>
+                                @endif
+                            </div>
                             @if($req->preferred_date)
                                 <div class="small text-info"><i class="bi bi-calendar-event me-1"></i>{{ $req->preferred_date->format('d M Y') }} {{ $req->preferred_time }}</div>
                             @endif
@@ -124,7 +134,7 @@
                                 <div class="d-inline-flex gap-1">
                                     <button type="button" class="btn btn-sm btn-primary req-handle-btn" title="{{ __('ops.handle_request') }}"
                                         data-url="{{ route('crm.requests.update', $req) }}" data-name="{{ $req->name }}"
-                                        data-status="{{ $req->status }}" data-assigned="{{ $req->assigned_to }}" data-notes="{{ $req->staff_notes }}">
+                                        data-status="{{ $req->status }}" data-assigned="{{ $req->assigned_to }}" data-notes="{{ $req->staff_notes }}" data-message="{{ $req->message }}">
                                         <i class="bi bi-pencil-square"></i><span class="d-md-none ms-1">{{ __('ops.handle_request') }}</span>
                                     </button>
                                     @can('create_leads')
@@ -201,6 +211,10 @@
                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="{{ __('app.cancel') }}"></button>
             </div>
             <div class="modal-body">
+                <div id="handleMessageBlock" class="mb-3 d-none">
+                    <div class="form-label small fw-semibold">{{ __('ops.message') }}</div>
+                    <div id="handleMessage" class="small p-2 rounded bg-light border" style="white-space: pre-line; overflow-wrap: anywhere; max-height: 40vh; overflow-y: auto;"></div>
+                </div>
                 <div class="row g-2 mb-3">
                     <div class="col-6">
                         <label class="form-label small fw-semibold" for="handleStatus">{{ __('app.status') }}</label>
@@ -243,8 +257,21 @@ document.addEventListener('DOMContentLoaded', function () {
             form.status.value = btn.dataset.status;
             form.assigned_to.value = btn.dataset.assigned || '';
             form.staff_notes.value = btn.dataset.notes || '';
+            document.getElementById('handleMessage').textContent = btn.dataset.message || '';
+            document.getElementById('handleMessageBlock').classList.toggle('d-none', !btn.dataset.message);
             document.getElementById('handleRequestName').textContent = btn.dataset.name;
             bootstrap.Modal.getOrCreateInstance(document.getElementById('handleRequestModal')).show();
+        });
+    });
+
+    document.querySelectorAll('.req-message-toggle').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+            const box = btn.closest('.req-message');
+            const open = btn.getAttribute('aria-expanded') !== 'true';
+            box.querySelector('.req-message-short').classList.toggle('d-none', open);
+            box.querySelector('.req-message-full').classList.toggle('d-none', !open);
+            btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+            btn.textContent = open ? btn.dataset.labelLess : btn.dataset.labelMore;
         });
     });
 

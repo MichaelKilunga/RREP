@@ -664,6 +664,8 @@ return [
     'request_col_type' => 'Aina',
     'request_col_contact' => 'Mawasiliano',
     'request_col_subject' => 'Husika na ujumbe',
+    'request_read_full' => 'Soma ujumbe wote',
+    'request_show_less' => 'Punguza',
     'request_col_received' => 'Imepokelewa',
     'general_request' => 'Jumla',
     'no_requests' => 'Hakuna maombi bado',

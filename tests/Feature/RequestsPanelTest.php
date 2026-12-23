@@ -197,4 +197,23 @@ class RequestsPanelTest extends TestCase
             ->assertSee('col-12 col-sm-6 col-xl-4', false)
             ->assertDontSee('Active Projects');
     }
+
+    public function test_long_request_message_can_be_read_in_full_in_the_admin_panel(): void
+    {
+        Http::fake();
+        $ending = 'MWISHO WA UJUMBE: nipigieni baada ya saa kumi jioni.';
+        $message = str_repeat('Nahitaji kiwanja cha makazi karibu na barabara kuu, chenye hati. ', 6).$ending;
+
+        $this->post(route('public.inquire'), [
+            'name' => 'Asha Mwinyi', 'phone' => '0716222333', 'message' => $message,
+        ])->assertSessionHas('success');
+
+        $this->actingAs($this->admin())->get(route('crm.requests'))
+            ->assertOk()
+            ->assertSee('Asha Mwinyi')
+            ->assertSee($ending)
+            ->assertSee('req-message-full', false)
+            ->assertSee(__('ops.request_read_full'))
+            ->assertSee('id="handleMessage"', false);
+    }
 }

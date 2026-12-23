@@ -664,6 +664,8 @@ return [
     'request_col_type' => 'Type',
     'request_col_contact' => 'Contact',
     'request_col_subject' => 'Subject & message',
+    'request_read_full' => 'Read full message',
+    'request_show_less' => 'Show less',
     'request_col_received' => 'Received',
     'general_request' => 'General',
     'no_requests' => 'No requests yet',
